@@ -80,7 +80,7 @@ local function register_decoration(data)
         },
 
         -- No survival drop and no crafting recipe.
-        drop = "",
+        -- drop = "",
 
         stack_max = 99
     })

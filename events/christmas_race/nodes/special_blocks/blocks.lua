@@ -26,7 +26,7 @@ local function register_special_block(data)
         pointable = true,
         diggable = true,
 
-        drop = "",
+        -- drop = "",
     })
 end
 

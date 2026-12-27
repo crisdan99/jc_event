@@ -38,7 +38,7 @@ local function register_memorial_block(name, description, texture)
         pointable = true,
         diggable = true,
 
-        drop = "",
+        -- drop = "",
     })
 end
 
