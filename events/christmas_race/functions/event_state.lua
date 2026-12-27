@@ -18,10 +18,9 @@ end
 local DAY_DURATION = 86400
 local EVENT_DAYS = 3
 local DURATION = DAY_DURATION * EVENT_DAYS
--- Fixed closing time: 30 December 2026, 20:00, server local time.
-local DEADLINE = os.time({year = 2026, month = 12, day = 30,
-    hour = 20, min = 0, sec = 0})
--- Reward days change at 20:00. Day 1 runs until 28 December, 20:00.
+-- Ends 31 December 2026, 20:00, server local time.
+local DEADLINE = os.time({year = 2026, month = 12, day = 31, hour = 20, min = 0, sec = 0})
+
 local FIRST_DAY_START = DEADLINE - DURATION
 local VALID_STATES = {
     pending = true,
@@ -79,6 +78,15 @@ end
 --------------------------------------------------
 -- GETTERS
 --------------------------------------------------
+
+-- The closing date shown to players: the event's end time, or the planned one.
+function event.state.format_end(pattern)
+    local finish = event.state.end_time
+    if finish <= 0 then
+        finish = DEADLINE
+    end
+    return os.date(pattern or "%d/%m/%Y %H:%M", finish)
+end
 
 function event.state.get()
     return event.state.current
@@ -152,20 +160,32 @@ end
 -- FINISH NOTIFICATIONS
 --------------------------------------------------
 
+--[[
 local function notify_finished()
     for _, player in ipairs(core.get_connected_players()) do
         local name = player:get_player_name()
 
-        core.chat_send_player(
-            name,
-            "[Christmas Race] The event has officially finished!"
-        )
+        core.chat_send_player(name, "[Christmas Race] The event has officially finished!")
 
         if name == "crisdan" and event.show_finish_screen then
             event.show_finish_screen(player)
         end
     end
 end
+]]
+
+local function notify_finished()
+    for _, player in ipairs(core.get_connected_players()) do
+        local name = player:get_player_name()
+
+        core.chat_send_player(name, "[Christmas Race] The event has officially finished!")
+
+        if event.show_finish_screen and core.check_player_privs(name, {server = true}) then
+            event.show_finish_screen(player)
+        end
+    end
+end
+
 
 --------------------------------------------------
 -- SET STATE
@@ -276,7 +296,7 @@ function event.state.start()
 
     local now = os.time()
     if now >= DEADLINE then
-        return false, "The event closing date (30/12/2026 20:00) has passed."
+        return false, "The event closing date (" .. event.state.format_end() .. ") has passed."
     end
     local previous_state = event.state.current
     local previous_registration = event.registration.open
@@ -285,7 +305,7 @@ function event.state.start()
     event.state.start_time = now
     event.state.end_time = DEADLINE
     event.state.finished_at = 0
-    event.registration.open = false
+    event.registration.open = true
 
     local success, message = save_state()
 
@@ -308,7 +328,8 @@ function event.state.start()
     })
 
     return true,
-        "Christmas Race started until 30 December 20:00. Use /jcr_open to enable player registrations."
+        "Christmas Race started. It ends " .. event.state.format_end()
+            .. ". Registrations are open."
 end
 
 --------------------------------------------------
@@ -355,11 +376,14 @@ function event.state.finish(reason)
 
     event.state.current = "finished"
     event.state.finished_at = os.time()
+    local was_open = event.registration.open
+    event.registration.open = false
 
     local success, message = save_state()
 
     if not success then
         event.state.current = previous
+        event.registration.open = was_open
         return false, tostring(message)
     end
 
