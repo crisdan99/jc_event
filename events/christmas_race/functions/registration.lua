@@ -116,7 +116,7 @@ function event.registration.register(player_name, consent_form)
         return false, "Accept the event registration form first."
     end
 
-    if not event.registration.open and consent_form ~= true then
+    if not event.registration.open then
         return false, "Registrations are closed."
     end
 
@@ -206,11 +206,12 @@ function event.registration.show_consent(player)
     local name = player:get_player_name()
     local status = event.registration.get_consent(name)
 
-    if not event.state or not event.state.is_active() then
+    if status == "accepted" or status == "rejected" then
         return false
     end
 
-    if status == "accepted" or status == "rejected" then
+    if not event.registration.open then
+        core.chat_send_player(name, "[Christmas Race] Registrations are closed.")
         return false
     end
 
@@ -226,10 +227,13 @@ function event.registration.show_consent(player)
         "style_type[button;font_size=9]",
         "box[1.2,2.0;13.6,4.5;#ffffffaa]",
         "label[5.1,2.6;JUST-CRAFT - CHRISTMAS RACE]",
-        "label[2.0,3.25;Welcome to the Christmas Race event.]",
-        "label[2.0,4.0;Choose whether you want to participate.]",
-        "label[2.0,4.75;Your progress and rewards will be saved.]",
-        "label[2.0,5.5;You must choose Accept or Reject to continue.]",
+        "label[2.0,3.2;A Christmas event with free daily gifts.]",
+        "label[2.0,3.8;1. Press Accept to join.]",
+        "label[2.0,4.4;2. Log in each event day for 2 gifts. A new day starts at "
+            .. event.state.format_end("%H:%M") .. ".]",
+        "label[2.0,5.0;3. Type /jcr_dashboard for status, or /jcr_help for commands.]",
+        "label[2.0,5.6;Ends " .. event.state.format_end() .. " server time. Missions are coming soon.]",
+        "label[2.0,6.2;Reject hides the event for good.]",
         "button[3.0,7.65;4.2,0.9;consent_accept;Accept]",
         "button[8.8,7.65;4.2,0.9;consent_reject;Reject]"
     }))
@@ -293,8 +297,8 @@ core.register_on_player_receive_fields(function(player, formname, fields)
         if success then
             core.after(0.2, function()
                 local current = core.get_player_by_name(name)
-                if current and event.show_welcome then
-                    event.show_welcome(current)
+                if current and event.show_dashboard then
+                    event.show_dashboard(current)
                 end
             end)
         end
@@ -315,7 +319,7 @@ core.register_on_player_receive_fields(function(player, formname, fields)
         core.after(0.2, function()
             local current = core.get_player_by_name(name)
             if current and event.registration.get_consent(name) == nil
-            and event.state and event.state.is_active() then
+            and event.registration.open then
                 event.registration.show_consent(current)
             end
         end)
@@ -422,6 +426,30 @@ core.register_chatcommand("jcr_unregister", {
         end
 
         return false, "[Christmas Race] " .. message
+    end
+})
+
+--------------------------------------------------
+-- HELP COMMAND
+--------------------------------------------------
+
+core.register_chatcommand("jcr_help", {
+    description = "Christmas Race help and commands.",
+    func = function(name)
+        local lines = {
+            "[Christmas Race] Join, then log in each event day for free gifts.",
+            "/jcr_dashboard - status, end date and how to play",
+            "/jcr_daily - daily gifts",
+            "/jcr_missions or /jcr_special - missions and shop",
+            "/jcr_register - register (after accepting)",
+            "/jcr_unregister - cancel your registration",
+            "/jcevents - list events",
+        }
+        if core.check_player_privs(name, {server = true}) then
+            lines[#lines + 1] = "Admin (server priv): /jcr_start /jcr_open /jcr_close "
+                .. "/jcr_pause /jcr_resume /jcr_finish /jcr_status /jcr_players /jcr_reset"
+        end
+        return true, table.concat(lines, "\n")
     end
 })
 

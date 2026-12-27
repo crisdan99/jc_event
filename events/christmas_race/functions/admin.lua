@@ -60,7 +60,7 @@ core.register_chatcommand("jcr_close", {
 --------------------------------------------------
 
 core.register_chatcommand("jcr_start", {
-    description = "Start the Christmas Race event (ends 30 Dec, 20:00).",
+    description = "Start the Christmas Race event and open registrations.",
     privs = {server = true},
 
     func = function(name)

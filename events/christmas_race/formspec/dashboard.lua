@@ -36,11 +36,18 @@ function event.build_main_formspec(player)
   "label[1.2,4.05;MISSION POINTS: "..missions.points.."]",
   "label[1.2,4.65;DAILY REWARD: "..(rewards.daily_claimed and "CLAIMED" or "AVAILABLE").."]",
   "label[1.2,5.25;EVENT TIME LEFT: "..math.floor(remaining/3600).."h "..math.floor((remaining%3600)/60).."m]",
-  "label[1.2,5.85;PLAYER PROGRESS: "..progress.."]",
-  "label[1.2,6.45;LEADERBOARD POSITION: "..position.." | EVENT STATUS: "..esc(event_status).."]",
-  "button[1.0,7.95;3.0,1.1;open_daily;DAILY\\nREWARDS]",
-  "button[4.3,7.95;3.0,1.1;open_special;MISSIONS\\n& SHOP]",
-  "button[7.6,7.95;2.8,1.1;register_event;JOIN\\nEVENT]",
+  "label[1.2,5.85;ENDS: "..event.state.format_end().."]",
+  "label[1.2,6.45;EVENT STATUS: "..esc(event_status).."]",
+  "label[8.3,2.25;HOW TO PLAY]",
+  "label[8.3,2.85;1. Press JOIN EVENT.]",
+  "label[8.3,3.45;2. Log in each event day.]",
+  "label[8.3,4.05;3. Gifts arrive when you join.]",
+  "label[8.3,4.65;   Or press DAILY REWARDS.]",
+  "label[8.3,5.25;4. Missions: "..(event.missions.ENABLED and "earn points to shop." or "coming soon.").."]",
+  "label[8.3,5.85;Commands: /jcr_help]",
+  "button[1.0,7.95;3.0,1.1;open_daily;DAILY REWARDS]",
+  "button[4.3,7.95;3.0,1.1;open_special;"..(event.missions.ENABLED and "MISSIONS & SHOP" or "MISSIONS (SOON)").."]",
+  "button[7.6,7.95;2.8,1.1;register_event;JOIN EVENT]",
   "button[10.7,7.95;3.0,1.1;refresh_home;REFRESH]"}
  fs[#fs+1]="button_exit[13.9,9.15;1.5,0.55;close;CLOSE]"
  return table.concat(fs)
@@ -82,9 +89,10 @@ function event.show_daily_rewards(player)
   "item_image[6.0,2.8;1.6,1.6;"..status.items[2].item.."]",
   "label[5.6,4.65;1 x "..esc(status.items[2].name).."]",
   "label[10.2,3.25;ONE OF EACH, ONCE A DAY]",
+  "label[1.2,5.3;Sent when you join.]",
   "label[10.2,3.85;STATUS: "..(status.daily_claimed and "CLAIMED" or "AVAILABLE").."]",
   "label[1.2,6.05;THREE-DAY EVENT PROGRESS]",
-  "button[1.0,7.95;3.0,1.1;back_home;BACK\\nHOME]"}
+  "button[1.0,7.95;3.0,1.1;back_home;BACK HOME]"}
  local current_day=event.state.get_day_index()
  for day=1,3 do
   local x=1.2+(day-1)*4.6
@@ -110,6 +118,7 @@ function event.show_special_rewards(player)
  local consent=event.registration.get_consent(name)
  if event.state.is_active() and consent==nil then event.registration.show_consent(player); return false end
  if consent=="rejected" then return false end
+ if not event.missions.ENABLED then return event.show_missions(player) end
  local state=event.missions.get_status(name)
  local defs=event.missions.get_definitions()
  local fs={"formspec_version[6]","size[16,10]","no_prepend[]","bgcolor[#00000000;true]",
@@ -138,8 +147,8 @@ function event.show_special_rewards(player)
   fs[#fs+1]="label["..(x+1.05)..","..(y+0.15)..";"..esc(item.name).."]"
   fs[#fs+1]="label["..(x+1.05)..","..(y+0.62)..";"..item.cost.." points]"
  end
- fs[#fs+1]="button[1.0,7.95;3.0,1.1;back_home;BACK\\nHOME]"
- if enabled then fs[#fs+1]="button[4.3,7.95;3.0,1.1;cancel_mission;CANCEL\\nMISSION]" end
+ fs[#fs+1]="button[1.0,7.95;3.0,1.1;back_home;BACK HOME]"
+ if enabled then fs[#fs+1]="button[4.3,7.95;3.0,1.1;cancel_mission;CANCEL MISSION]" end
  core.show_formspec(name,SPECIAL,table.concat(fs)); return true
 end
 
@@ -148,10 +157,9 @@ function event.show_missions(player)
  if not event.missions.ENABLED then
   core.show_formspec(player:get_player_name(),COMING_SOON,table.concat({
    "formspec_version[6]","size[7,3.4]","bgcolor[#171717;true]",
-   "label[2.6,0.9;Coming Soon]",
-   "label[1.3,1.55;Missions are under review.]",
-   "button[0.7,2.3;2.6,0.75;ok;OK]",
-   "button[3.7,2.3;2.6,0.75;open_shop;Class C Shop]"}))
+   "label[0.8,0.8;Missions are coming soon.]",
+   "label[0.8,1.4;The points shop opens with them.]",
+   "button[2.2,2.3;2.6,0.75;ok;OK]"}))
   return true
  end
  return event.show_special_rewards(player)
@@ -203,9 +211,9 @@ local function route_fields(player,formname,fields)
   if fields.open_daily then event.show_daily_rewards(player)
   elseif fields.open_special then event.show_missions(player)
   elseif fields.register_event then
-   if event.registration.get_consent(name)==nil and event.state.is_active() then event.registration.show_consent(player)
+   if event.registration.get_consent(name)==nil then event.registration.show_consent(player)
    elseif not event.registration.is_registered(name) then
-    event.registration.open=true; local ok,msg=event.registration.register(name,true); core.chat_send_player(name,"[Christmas Race] "..msg); event.show_dashboard(player)
+    local ok,msg=event.registration.register(name); core.chat_send_player(name,"[Christmas Race] "..msg); event.show_dashboard(player)
    else event.show_dashboard(player) end
   elseif fields.refresh_home then event.show_dashboard(player) end
   return true
@@ -217,8 +225,7 @@ local function route_fields(player,formname,fields)
   if fields.back_home or fields.quit then event.show_dashboard(player); return true end
   handle_special(player,fields); return true
  elseif formname==COMING_SOON then
-  if fields.open_shop then event.show_special_rewards(player)
-  elseif fields.ok or fields.quit then event.show_dashboard(player) end
+  if fields.ok or fields.quit then event.show_dashboard(player) end
   return true
  elseif formname=="christmas_race:not_enough_points" then
   if fields.quit or fields.ok then event.show_special_rewards(player) end
