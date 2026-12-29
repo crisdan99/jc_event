@@ -297,7 +297,7 @@ function event.entities.build_definition(cfg)
                     local nearby = core.get_objects_inside_radius(pos, 2.2)
                     for _, obj in ipairs(nearby) do
                         if obj:is_player() then
-                            obj:set_hp(math.max(0, obj:get_hp() - 1), {type="poison", from="mod"})
+                            obj:set_hp(math.max(0, obj:get_hp() - 1), {type="set_hp", cause="poison"})
                         end
                     end
                 end
@@ -456,7 +456,7 @@ core.register_globalstep(function(dtime)
             freeze_tick[name] = (freeze_tick[name] or 0) + dtime
             if freeze_tick[name] >= 3 then
                 freeze_tick[name] = 0
-                player:set_hp(math.max(0, player:get_hp() - 1), {type="ice", from="mod"})
+                player:set_hp(math.max(0, player:get_hp() - 1), {type="set_hp", cause="ice"})
             end
         else
             freeze_tick[name] = 0
