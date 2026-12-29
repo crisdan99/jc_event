@@ -122,8 +122,14 @@ end
 local function place(name, hunt)
  remove_shown(name)
  near_flag[name] = nil
- if not hunt.key then add(name, hunt, CHEST, hunt.pos) end
- if hunt.step == TOTAL then add(name, hunt, BIGBOX, hunt.box) end
+
+ local function add_logged(kind, pos, label)
+  local ok = add(name, hunt, kind, pos)
+  core.log(ok and "action" or "warning", "[Christmas Race] " .. label .. (ok and " placed for " or " FAILED to place for ") .. name .. " (step " .. hunt.step .. ") at " .. core.pos_to_string(pos))
+ end
+
+ if not hunt.key then add_logged(CHEST, hunt.pos, "Chest") end
+ if hunt.step == TOTAL then add_logged(BIGBOX, hunt.box, "Big box") end
 end
 
 --------------------------------------------------
