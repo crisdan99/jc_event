@@ -4,13 +4,12 @@
 -- INVENTORY ITEMS
 -- ============================================
 
-local PREFIX = "jc_event:"
 
 -- ============================================
 -- 1. CANDY CANE
 -- ============================================
 
-core.register_craftitem(PREFIX .. "candy_cane", {
+core.register_craftitem("jc_event:candy_cane", {
     description = "Candy Cane",
     inventory_image = "jce_candy_cane_item.png",
     stack_max = 99,
@@ -20,7 +19,7 @@ core.register_craftitem(PREFIX .. "candy_cane", {
 -- 2. JC GLACIAL OATH - CLASS C
 -- ============================================
 
-core.register_tool(PREFIX .. "jc_glacial_oath", {
+core.register_tool("jc_event:jc_glacial_oath", {
     description = "JC Glacial Oath (Class C)",
     inventory_image = "jce_glacial_oath.png",
     wield_image = "jce_glacial_oath.png",
@@ -40,7 +39,7 @@ core.register_tool(PREFIX .. "jc_glacial_oath", {
 -- 3. GINGERBREAD COOKIE
 -- ============================================
 
-core.register_craftitem(PREFIX .. "gingerbread_cookie", {
+core.register_craftitem("jc_event:gingerbread_cookie", {
     description = "Gingerbread Cookie",
     inventory_image = "jce_gingerbread_cookie.png",
     stack_max = 99,
@@ -51,7 +50,7 @@ core.register_craftitem(PREFIX .. "gingerbread_cookie", {
 -- 4. SANTA'S GREETING CARD
 -- ============================================
 
-core.register_craftitem(PREFIX .. "santa_card", {
+core.register_craftitem("jc_event:santa_card", {
     description = "Santa's Greeting Card",
     inventory_image = "jce_santa_card.png",
     stack_max = 99,
@@ -61,7 +60,7 @@ core.register_craftitem(PREFIX .. "santa_card", {
 -- 5. CANDY PICKAXE - CLASS C
 -- ============================================
 
-core.register_tool(PREFIX .. "candy_pickaxe", {
+core.register_tool("jc_event:candy_pickaxe", {
     description = "Candy Pickaxe (Class C)",
     inventory_image = "jce_candy_pickaxe.png",
     wield_image = "jce_candy_pickaxe.png",
@@ -94,7 +93,7 @@ core.register_tool(PREFIX .. "candy_pickaxe", {
 -- 6. CHRISTMAS STAR
 -- ============================================
 
-core.register_craftitem(PREFIX .. "christmas_star", {
+core.register_craftitem("jc_event:christmas_star", {
     description = "Christmas Star",
     inventory_image = "jce_christmas_star.png",
     stack_max = 99,
@@ -104,7 +103,7 @@ core.register_craftitem(PREFIX .. "christmas_star", {
 -- 7. FROST BURST BALL - CLASS C
 -- ============================================
 
-local BALL_ENTITY = PREFIX .. "frost_burst_projectile"
+local BALL_ENTITY = "jc_event:frost_burst_projectile"
 
 core.register_entity(BALL_ENTITY, {
     initial_properties = {
@@ -186,7 +185,7 @@ core.register_entity(BALL_ENTITY, {
     end,
 })
 
-core.register_craftitem(PREFIX .. "frost_burst_ball", {
+core.register_craftitem("jc_event:frost_burst_ball", {
     description = "Frost Burst Ball (Class C)",
     inventory_image = "jce_frost_burst_ball.png",
     stack_max = 16,
@@ -235,7 +234,7 @@ core.register_craftitem(PREFIX .. "frost_burst_ball", {
 -- 8. ROASTED REINDEER
 -- ============================================
 
-core.register_craftitem(PREFIX .. "roasted_reindeer", {
+core.register_craftitem("jc_event:roasted_reindeer", {
     description = "Roasted Reindeer",
     inventory_image = "jce_roasted_reindeer.png",
     stack_max = 32,
@@ -249,7 +248,7 @@ core.register_craftitem(PREFIX .. "roasted_reindeer", {
 local invisible_players = {}
 local invisibility_duration = 10
 
-core.register_craftitem(PREFIX .. "arctic_veil_potion", {
+core.register_craftitem("jc_event:arctic_veil_potion", {
     description = "Arctic Veil Potion (Class C)",
     inventory_image = "jce_arctic_veil_potion.png",
     stack_max = 10,
