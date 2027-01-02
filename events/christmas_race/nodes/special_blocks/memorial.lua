@@ -4,7 +4,6 @@
 -- MEMORIAL BLOCKS
 -- ============================================
 
-local PREFIX = "jc_event:christmas_"
 
 local SPEED_DURATION = 5
 local PROTECTION_DURATION = 5
@@ -21,7 +20,7 @@ local protected_players = {}
 -- ============================================
 
 local function register_memorial_block(name, description, texture)
-    core.register_node(PREFIX .. name, {
+    core.register_node(name, {
         description = description,
         tiles = {texture},
 
@@ -47,7 +46,7 @@ end
 -- ============================================
 
 register_memorial_block(
-    "justcraft_memorial",
+    "jc_event:christmas_justcraft_memorial",
     "Just-Craft Memorial Block",
     "jce_justcraft_memorial.png"
 )
@@ -57,7 +56,7 @@ register_memorial_block(
 -- ============================================
 
 register_memorial_block(
-    "santa_protection",
+    "jc_event:christmas_santa_protection",
     "Santa Protection Block",
     "jce_santa_protection.png"
 )
@@ -168,8 +167,8 @@ core.register_globalstep(function(dtime)
         local name = player:get_player_name()
         local block = get_block_below(player)
 
-        local memorial = PREFIX .. "justcraft_memorial"
-        local santa = PREFIX .. "santa_protection"
+        local memorial = "jc_event:christmas_justcraft_memorial"
+        local santa = "jc_event:christmas_santa_protection"
 
         -- For each block already used: how long the player has been off it.
         local used = active_players[name] or {}

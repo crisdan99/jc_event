@@ -113,8 +113,34 @@ local function burst(owner, pos, plan)
     end)
 end
 
+-- Full names written out so they can be found with grep.
+local NPC_NAMES = {
+    arlo = "jc_event:christmas_npc_arlo",
+    duende_bueno = "jc_event:christmas_npc_duende_bueno",
+    duende_malvado = "jc_event:christmas_npc_duende_malvado",
+    galleta_grande = "jc_event:christmas_npc_galleta_grande",
+    galleta_pequena = "jc_event:christmas_npc_galleta_pequena",
+    golem_nieve = "jc_event:christmas_npc_golem_nieve",
+    guardian_hielo = "jc_event:christmas_npc_guardian_hielo",
+    reno = "jc_event:christmas_npc_reno",
+    santa = "jc_event:christmas_npc_santa",
+    yeti = "jc_event:christmas_npc_yeti",
+}
+local EGG_NAMES = {
+    arlo = "jc_event:christmas_npc_arlo_spawn_egg",
+    duende_bueno = "jc_event:christmas_npc_duende_bueno_spawn_egg",
+    duende_malvado = "jc_event:christmas_npc_duende_malvado_spawn_egg",
+    galleta_grande = "jc_event:christmas_npc_galleta_grande_spawn_egg",
+    galleta_pequena = "jc_event:christmas_npc_galleta_pequena_spawn_egg",
+    golem_nieve = "jc_event:christmas_npc_golem_nieve_spawn_egg",
+    guardian_hielo = "jc_event:christmas_npc_guardian_hielo_spawn_egg",
+    reno = "jc_event:christmas_npc_reno_spawn_egg",
+    santa = "jc_event:christmas_npc_santa_spawn_egg",
+    yeti = "jc_event:christmas_npc_yeti_spawn_egg",
+}
+
 function event.entities.build_definition(cfg)
-    local entity_name = "jc_event:christmas_npc_" .. cfg.id
+    local entity_name = NPC_NAMES[cfg.id]
     local definition = {
         initial_properties = {
             physical = true,
@@ -383,7 +409,7 @@ end
 -- Register a spawn item for the Creative inventory only. The supplied *_huevo.png
 -- textures are used as inventory icons; no crafting recipe is created.
 function event.entities.register_spawn_item(id, description, inventory_image)
-    local item_name = "jc_event:christmas_npc_" .. id .. "_spawn_egg"
+    local item_name = EGG_NAMES[id]
     if core.registered_items[item_name] then return item_name end
     core.register_craftitem(item_name, {
         description = description .. " Spawn Egg (Creative)",

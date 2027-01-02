@@ -19,7 +19,6 @@ if not event then
     return
 end
 
-local PREFIX = "jc_event:christmas_"
 
 
 --------------------------------------------------
@@ -449,7 +448,7 @@ core.register_on_player_receive_fields(function(player, formname, fields)
 
     local pos = session.pos
     local node = core.get_node_or_nil(pos)
-    if not node or node.name ~= PREFIX .. "stocking" then
+    if not node or node.name ~= "jc_event:christmas_stocking" then
         return true
     end
 
@@ -508,7 +507,7 @@ local function register_decoration(data)
     -- available yet. Missing models/textures can be added later without
     -- removing the node from the registry.
 
-    local item_name = PREFIX .. data.id
+    local item_name = data.id
 
     local plaque = data.plaque == true
     local node_def = {
@@ -574,7 +573,7 @@ end
 
 local trees = {
     {
-        id = "tree_classic",
+        id = "jc_event:christmas_tree_classic",
         description = "Classic Christmas Tree",
         asset = "jce_tree_01",
         recipe = {
@@ -584,7 +583,7 @@ local trees = {
         }
     },
     {
-        id = "tree_snowy",
+        id = "jc_event:christmas_tree_snowy",
         description = "Snowy Christmas Tree",
         asset = "jce_tree_02",
         recipe = {
@@ -594,7 +593,7 @@ local trees = {
         }
     },
     {
-        id = "tree_golden",
+        id = "jc_event:christmas_tree_golden",
         description = "Golden Christmas Tree",
         asset = "jce_tree_03",
         drop = "default:tree 12",
@@ -605,7 +604,7 @@ local trees = {
         }
     },
     {
-        id = "tree_red",
+        id = "jc_event:christmas_tree_red",
         description = "Red Christmas Tree",
         asset = "jce_tree_04",
         recipe = {
@@ -615,7 +614,7 @@ local trees = {
         }
     },
     {
-        id = "tree_blue",
+        id = "jc_event:christmas_tree_blue",
         description = "Blue Christmas Tree",
         asset = "jce_tree_05",
         recipe = {
@@ -625,7 +624,7 @@ local trees = {
         }
     },
     {
-        id = "tree_magical",
+        id = "jc_event:christmas_tree_magical",
         description = "Magical Christmas Tree",
         asset = "jce_tree_06",
         recipe = {
@@ -673,10 +672,24 @@ local gift_colors = {
     silver = "dye:grey"
 }
 
+local GIFTS = {
+    red = "jc_event:christmas_gift_red",
+    green = "jc_event:christmas_gift_green",
+    blue = "jc_event:christmas_gift_blue",
+    yellow = "jc_event:christmas_gift_yellow",
+    purple = "jc_event:christmas_gift_purple",
+    white = "jc_event:christmas_gift_white",
+    black = "jc_event:christmas_gift_black",
+    orange = "jc_event:christmas_gift_orange",
+    pink = "jc_event:christmas_gift_pink",
+    gold = "jc_event:christmas_gift_gold",
+    silver = "jc_event:christmas_gift_silver",
+}
+
 for color, dye_item in pairs(gift_colors) do
 
     register_decoration({
-        id = "gift_" .. color,
+        id = GIFTS[color],
 
         description = color:sub(1, 1):upper()
             .. color:sub(2) .. " Christmas Gift",
@@ -705,7 +718,7 @@ end
 --------------------------------------------------
 
 register_decoration({
-    id = "reindeer",
+    id = "jc_event:christmas_reindeer",
     description = "Decorative Reindeer",
     model = "jce_reindeer.obj",
     texture = "jce_reindeer.png",
@@ -728,7 +741,7 @@ register_decoration({
 --------------------------------------------------
 
 register_decoration({
-    id = "bells",
+    id = "jc_event:christmas_bells",
     description = "Christmas Bells",
     model = "jce_bells.obj",
     texture = "jce_bells.png",
@@ -746,7 +759,7 @@ register_decoration({
 --------------------------------------------------
 
 register_decoration({
-    id = "candy_cane",
+    id = "jc_event:christmas_candy_cane",
     description = "Christmas Candy Cane",
     model = "jce_candy_cane.obj",
     texture = "jce_candy_cane.png",
@@ -764,7 +777,7 @@ register_decoration({
 --------------------------------------------------
 
 register_decoration({
-    id = "snowflake",
+    id = "jc_event:christmas_snowflake",
     description = "Snowflake Decoration",
     model = "jce_snowflake.obj",
     texture = "jce_snowflake.png",
@@ -782,7 +795,7 @@ register_decoration({
 --------------------------------------------------
 
 register_decoration({
-    id = "snowman",
+    id = "jc_event:christmas_snowman",
     description = "Snowman Decoration",
     model = "jce_snowman.obj",
     texture = "jce_snowman.png",
@@ -805,7 +818,7 @@ register_decoration({
 --------------------------------------------------
 
 register_decoration({
-    id = "wreath",
+    id = "jc_event:christmas_wreath",
     description = "Christmas Wreath",
     model = "jce_wreath_wall.obj",
     texture = "jce_wreath.png",
@@ -824,7 +837,7 @@ register_decoration({
 --------------------------------------------------
 
 register_decoration({
-    id = "stocking",
+    id = "jc_event:christmas_stocking",
     description = "Christmas Stocking",
     model = "jce_stocking_wall.obj",
     texture = "jce_stocking.png",
@@ -851,7 +864,7 @@ register_decoration({
 --------------------------------------------------
 
 register_decoration({
-    id = "snow_globe",
+    id = "jc_event:christmas_snow_globe",
     description = "Snow Globe",
     model = "jce_snow_globe.obj",
     texture = "jce_snow_globe.png",
@@ -870,7 +883,7 @@ register_decoration({
 --------------------------------------------------
 
 register_decoration({
-    id = "candle",
+    id = "jc_event:christmas_candle",
     description = "Christmas Candle",
     model = "jce_candle.obj",
     texture = "jce_candle.png",

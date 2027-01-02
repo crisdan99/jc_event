@@ -21,7 +21,6 @@ if not event then
     return
 end
 
-local PREFIX = "jc_event:christmas_"
 
 --------------------------------------------------
 -- GENERAL REGISTRATION FUNCTION
@@ -39,7 +38,7 @@ local function register_decoration(data)
     -- available yet. Missing models/textures can be added later without
     -- removing the node from the registry.
 
-    local item_name = PREFIX .. data.id
+    local item_name = data.id
 
     core.register_node(item_name, {
         description = data.description,
@@ -93,7 +92,7 @@ end
 --------------------------------------------------
 
 register_decoration({
-    id = "santa_claus",
+    id = "jc_event:christmas_santa_claus",
     description = "Santa Claus",
 
     model = "jce_santa_claus.obj",
@@ -111,7 +110,7 @@ register_decoration({
 --------------------------------------------------
 
 register_decoration({
-    id = "santa_sleigh",
+    id = "jc_event:christmas_santa_sleigh",
     description = "Santa's Sleigh",
 
     model = "jce_santa_sleigh.obj",
@@ -129,7 +128,7 @@ register_decoration({
 --------------------------------------------------
 
 register_decoration({
-    id = "giant_tree",
+    id = "jc_event:christmas_giant_tree",
     description = "Giant Christmas Tree",
 
     model = "jce_giant_tree.obj",
@@ -148,7 +147,7 @@ register_decoration({
 --------------------------------------------------
 
 register_decoration({
-    id = "gingerbread_house",
+    id = "jc_event:christmas_gingerbread_house",
     description = "Gingerbread House",
 
     model = "jce_gingerbread_house.obj",
@@ -166,7 +165,7 @@ register_decoration({
 --------------------------------------------------
 
 register_decoration({
-    id = "ice_throne",
+    id = "jc_event:christmas_ice_throne",
     description = "Frozen Ice Throne",
 
     model = "jce_ice_throne.obj",
@@ -184,7 +183,7 @@ register_decoration({
 --------------------------------------------------
 
 register_decoration({
-    id = "giant_snowman",
+    id = "jc_event:christmas_giant_snowman",
     description = "Giant Snowman",
 
     model = "jce_giant_snowman.obj",
@@ -202,7 +201,7 @@ register_decoration({
 --------------------------------------------------
 
 register_decoration({
-    id = "christmas_carriage",
+    id = "jc_event:christmas_christmas_carriage",
     description = "Royal Christmas Carriage",
 
     model = "jce_christmas_carriage.obj",

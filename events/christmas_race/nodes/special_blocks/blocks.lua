@@ -4,10 +4,9 @@
 -- SPECIAL BLOCKS
 -- ============================================
 
-local PREFIX = "jc_event:christmas_"
 
 local function register_special_block(data)
-    core.register_node(PREFIX .. data.name, {
+    core.register_node(data.name, {
         description = data.description,
 
         tiles = data.tiles,
@@ -35,7 +34,7 @@ end
 -- ============================================
 
 register_special_block({
-    name = "decorated_ice_block",
+    name = "jc_event:christmas_decorated_ice_block",
     description = "Decorated Ice Block",
 
     tiles = {
@@ -48,7 +47,7 @@ register_special_block({
 -- ============================================
 
 register_special_block({
-    name = "decorated_snow_block",
+    name = "jc_event:christmas_decorated_snow_block",
     description = "Decorated Snow Block",
 
     tiles = {
@@ -61,7 +60,7 @@ register_special_block({
 -- ============================================
 
 register_special_block({
-    name = "cookie_block",
+    name = "jc_event:christmas_cookie_block",
     description = "Cookie Block",
 
     tiles = {
@@ -74,7 +73,7 @@ register_special_block({
 -- ============================================
 
 register_special_block({
-    name = "candy_block",
+    name = "jc_event:christmas_candy_block",
     description = "Candy Block",
 
     tiles = {
@@ -87,7 +86,7 @@ register_special_block({
 -- ============================================
 
 register_special_block({
-    name = "christmas_block",
+    name = "jc_event:christmas_christmas_block",
     description = "Christmas Block",
 
     tiles = {
@@ -100,7 +99,7 @@ register_special_block({
 -- ============================================
 
 register_special_block({
-    name = "santa_block",
+    name = "jc_event:christmas_santa_block",
     description = "Santa Block",
 
     tiles = {
